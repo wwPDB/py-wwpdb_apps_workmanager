@@ -256,25 +256,27 @@ class LoadRemindMessageTrack(object):
         trackMap = {}
 
         try:
+            # Store full date+time so WFM table sorting can break ties within the same day
+            # (DAOTHER-3281). Columns are DATETIME in status DB.
             # Get last message received date from depositor
             last_received = self.__extractMessage.getLastReceivedMsgDatetime(depID)
             if last_received:
-                trackMap['last_message_received_date'] = last_received.strftime('%Y-%m-%d')
+                trackMap['last_message_received_date'] = last_received.strftime('%Y-%m-%d %H:%M:%S')
 
             # Get last message sent to depositor
             last_sent = self.__extractMessage.getLastSentMsgDatetime(depID)
             if last_sent:
-                trackMap['last_message_sent_date'] = last_sent.strftime('%Y-%m-%d')
+                trackMap['last_message_sent_date'] = last_sent.strftime('%Y-%m-%d %H:%M:%S')
 
             # Get last manual reminder sent to depositor
             last_reminder = self.__extractMessage.getLastManualReminderDatetime(depID)
             if last_reminder:
-                trackMap['last_reminder_sent_date'] = last_reminder.strftime('%Y-%m-%d')
+                trackMap['last_reminder_sent_date'] = last_reminder.strftime('%Y-%m-%d %H:%M:%S')
 
             # Get last validation report info (returns tuple of datetime and major_issue boolean)
             validation_info = self.__extractMessage.getLastValidation(depID)
             if validation_info[0]:  # validation_info is (datetime, major_issue_boolean)
-                trackMap['last_validation_sent_date'] = validation_info[0].strftime('%Y-%m-%d')
+                trackMap['last_validation_sent_date'] = validation_info[0].strftime('%Y-%m-%d %H:%M:%S')
                 if validation_info[1]:  # major_issue_boolean
                     trackMap['major_issue'] = 'Yes'
 
