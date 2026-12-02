@@ -59,6 +59,7 @@ from wwpdb.apps.workmanager.task_access.MetaDataEditor import MetaDataEditor
 from wwpdb.apps.workmanager.task_access.MetaDataMerger import MetaDataMerger
 from wwpdb.apps.workmanager.task_access.PdbFileGenerator import PdbFileGenerator
 from wwpdb.apps.workmanager.task_access.RunAnnotationTask import RunAnnotationTask
+from wwpdb.apps.workmanager.task_access.RunAssemblyTask import RunAssemblyTask
 from wwpdb.apps.workmanager.task_access.RunLigandTask import RunLigandTask
 from wwpdb.apps.workmanager.task_access.RunValidationTask import RunValidationTask
 from wwpdb.apps.workmanager.task_access.SequenceMerger import SequenceMerger
@@ -1139,6 +1140,13 @@ class WorkManagerWebAppWorker(object):
             metaMerger = MetaDataMerger(reqObj=self.__reqObj, entryList=entryList, taskList=checkList, recoverFlag=True,
                                         verbose=self.__verbose, log=self.__lfh)
             successful_msg = metaMerger.run()
+        elif option == 'assembly':
+            checkList = self.__reqObj.getValueList('checked_list')
+            if len(checkList) == 0:
+                return self.__returnJsonObject('', 'No value selected.')
+            #
+            assemTaskUtil = RunAssemblyTask(reqObj=self.__reqObj, entryList=entryList, assemblyType=checkList[0], verbose=self.__verbose, log=self.__lfh)
+            successful_msg = assemTaskUtil.run()
         else:
             return self.__returnJsonObject('', 'No task was defined!')
         #
