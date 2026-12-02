@@ -67,9 +67,9 @@ class RunAssemblyTask(BaseClass):
         outputFileList = [cifFilePath, logFilePath, clogFilePath]
         #
         additionalOptions = {}
-        additionalOptions["assembly_type"] = ( self.__assemblyType, "param")
+        additionalOptions["assembly_type"] = (self.__assemblyType, "param")
         #
-        self._dpUtilityApi(operator="annot-assembly-tasks", inputFileName=inputFile, outputFilePathList=outputFileList, \
+        self._dpUtilityApi(operator="annot-assembly-tasks", inputFileName=inputFile, outputFilePathList=outputFileList,
                            options=additionalOptions, pickleFile=entry_id + "_RunAssemblyTask")
         #
         defaultErrMsg = ""
